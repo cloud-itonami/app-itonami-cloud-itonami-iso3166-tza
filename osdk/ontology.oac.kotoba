@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-tza
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tzamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-tza")
+  (:iri-base "https://itonami.cloud/ns/tza-market-entry-compliance#")
+
+  (class :tza-market-entry-compliance/CountryComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/iso3166Code :tza-market-entry-compliance/countryName :tza-market-entry-compliance/swahiliName :tza-market-entry-compliance/complianceStatus :tza-market-entry-compliance/lastAuditTimestamp :tza-market-entry-compliance/isFlagshipRepo])
+    (:invariant "Every ProcurementStatuteEntry and NationalCultureItem must have a non-null sourceUrl and retrievedAt timestamp; entries without spec-basis m")
+    (:meaning "Invariant enforcer ensuring every catalog entry cites a source URL that was actually fetched and read."))
+
+  (class :tza-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/phaseCode :tza-market-entry-compliance/phaseLabel :tza-market-entry-compliance/sequenceOrder :tza-market-entry-compliance/isMandatory :tza-market-entry-compliance/governorPolicyRef :tza-market-entry-compliance/activatedAt])
+    (:invariant "No MarketEntryRegistryEntry may advance to a phase without a corresponding governor ruling recorded in the ComplianceAuditLedger.")
+    (:meaning "Governance gate that mediates phase transitions and compliance decisions through the market-entry-compliance governor."))
+
+  (class :tza-market-entry-compliance/ProcurementStatuteEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/statuteCode :tza-market-entry-compliance/statuteTitle :tza-market-entry-compliance/sourceUrl :tza-market-entry-compliance/retrievedAt :tza-market-entry-compliance/summaryText :tza-market-entry-compliance/isVerified])
+    (:invariant "All CountryComplianceRecord instances must have iso3166Code equal to 'TZA'; cross-country references are out of scope for this ontology.")
+    (:meaning "Scope constraint binding all ontology objects to the TZA (Tanzania) ISO 3166-1 alpha-3 country code."))
+
+  (class :tza-market-entry-compliance/NationalCultureItem
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/itemCategory :tza-market-entry-compliance/itemName :tza-market-entry-compliance/swahiliName :tza-market-entry-compliance/sourceUrl :tza-market-entry-compliance/retrievedAt :tza-market-entry-compliance/hasSpecBasis])
+    (:invariant "Once a ComplianceAuditLedger entry is recorded, its isImmutable flag must be true and no subsequent action may modify its recordedAt or deci")
+    (:meaning "Ensures the compliance audit ledger is append-only and tamper-evident."))
+
+  (class :tza-market-entry-compliance/MarketEntryRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/registryId :tza-market-entry-compliance/entrantName :tza-market-entry-compliance/registrationDate :tza-market-entry-compliance/currentPhaseCode :tza-market-entry-compliance/taxVerificationStatus :tza-market-entry-compliance/isActive])
+    (:invariant "A MarketEntryRegistryEntry with taxVerificationStatus of 'brela-unverified' must not be advanced past the qualification phase until verifica")
+    (:meaning "Tracks tax verification status as a distinct compliance dimension separate from market-entry phase progression."))
+
+  (class :tza-market-entry-compliance/ComplianceAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:tza-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tza-market-entry-compliance/entityId)
+    (:required [:tza-market-entry-compliance/entityId :tza-market-entry-compliance/auditId :tza-market-entry-compliance/decisionType :tza-market-entry-compliance/governorRuling :tza-market-entry-compliance/recordedAt :tza-market-entry-compliance/isImmutable :tza-market-entry-compliance/relatedEntityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording compliance decisions, governor rulings, and phase transitions."))
+
+  (relation :tza-market-entry-compliance/countryHasMarketEntryPhases
+    (:from :tza-market-entry-compliance/CountryComplianceRecord)
+    (:to :tza-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :tza-market-entry-compliance/entityId))
+
+  (relation :tza-market-entry-compliance/countryHasStatuteEntries
+    (:from :tza-market-entry-compliance/CountryComplianceRecord)
+    (:to :tza-market-entry-compliance/ProcurementStatuteEntry)
+    (:foreign-key :tza-market-entry-compliance/entityId))
+
+  (relation :tza-market-entry-compliance/countryHasCultureItems
+    (:from :tza-market-entry-compliance/CountryComplianceRecord)
+    (:to :tza-market-entry-compliance/NationalCultureItem)
+    (:foreign-key :tza-market-entry-compliance/entityId))
+
+  (relation :tza-market-entry-compliance/registryEntryInPhase
+    (:from :tza-market-entry-compliance/MarketEntryRegistryEntry)
+    (:to :tza-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :tza-market-entry-compliance/entityId))
+
+  (relation :tza-market-entry-compliance/auditLedgerForRegistryEntry
+    (:from :tza-market-entry-compliance/ComplianceAuditLedger)
+    (:to :tza-market-entry-compliance/MarketEntryRegistryEntry)
+    (:foreign-key :tza-market-entry-compliance/entityId))
+
+  (action :tza-market-entry-compliance/verify-statute-provenance
+    (:target :tza-market-entry-compliance/ProcurementStatuteEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetches the source URL for a statute entry and confirms the summary matches the cited source content."))
+
+  (action :tza-market-entry-compliance/advance-registry-phase
+    (:target :tza-market-entry-compliance/MarketEntryRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a market entrant to the next phase in the market-entry pipeline, subject to governor policy."))
+
+  (action :tza-market-entry-compliance/flag-culture-item-no-spec-basis
+    (:target :tza-market-entry-compliance/NationalCultureItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a culture catalog item as lacking spec-basis, preventing it from being used in downstream compliance checks."))
+
+  (action :tza-market-entry-compliance/record-governor-ruling
+    (:target :tza-market-entry-compliance/ComplianceAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry capturing a governor decision or ruling."))
+
+  (action :tza-market-entry-compliance/activate-market-entry-phase
+    (:target :tza-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a phase in the market-entry pipeline and records the activation timestamp."))
+
+)
