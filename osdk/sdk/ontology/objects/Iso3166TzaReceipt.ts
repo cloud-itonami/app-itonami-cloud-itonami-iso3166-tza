@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CountryComplianceRecord } from './CountryComplianceRecord.js';
+import type { Iso3166TzaSchemeEntry } from './Iso3166TzaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NationalCultureItem {
+export namespace Iso3166TzaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSpecBasis'
-    | 'itemCategory'
-    | 'itemName'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'swahiliName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly countryRecord: $SingleLinkAccessor<CountryComplianceRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166TzaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace NationalCultureItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace NationalCultureItem {
     /**
      *   property status: active
      *
-     *   display name: 'HasSpecBasis'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasSpecBasis: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly itemCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ItemName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly itemName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'RootCid'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SwahiliName'
+     *   display name: 'StorageBackend'
      */
-    readonly swahiliName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace NationalCultureItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NationalCultureItem, NationalCultureItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TzaReceipt, Iso3166TzaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NationalCultureItem.Props = keyof NationalCultureItem.Props,
-  > = $Osdk.Instance<NationalCultureItem, OPTIONS, K>;
+    K extends keyof Iso3166TzaReceipt.Props = keyof Iso3166TzaReceipt.Props,
+  > = $Osdk.Instance<Iso3166TzaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NationalCultureItem.Props = keyof NationalCultureItem.Props,
+    K extends keyof Iso3166TzaReceipt.Props = keyof Iso3166TzaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NationalCultureItem extends $ObjectTypeDefinition {
+export interface Iso3166TzaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NationalCultureItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166TzaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NationalCultureItem.ObjectSet;
-    props: NationalCultureItem.Props;
-    linksType: NationalCultureItem.Links;
-    strictProps: NationalCultureItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'NationalCultureItem';
-    description: 'An item in the Tanzania national regional-culture catalog (dishes, crafts, festivals, heritage sites) with strict provenance discipline.';
-    displayName: 'National Culture Catalog Item';
+    objectSet: Iso3166TzaReceipt.ObjectSet;
+    props: Iso3166TzaReceipt.Props;
+    linksType: Iso3166TzaReceipt.Links;
+    strictProps: Iso3166TzaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166TzaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-TZA.';
+    displayName: 'ISO3166-TZA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface NationalCultureItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      countryRecord: $ObjectMetadata.Link<CountryComplianceRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166TzaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface NationalCultureItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface NationalCultureItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSpecBasis'
+       *   display name: 'OntologyVerificationState'
        */
-      hasSpecBasis: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemCategory'
+       *   display name: 'ReceiptId'
        */
-      itemCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemName'
+       *   display name: 'RepositoryAnchorId'
        */
-      itemName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'RootCid'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'SchemeEntryId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SwahiliName'
+       *   display name: 'StorageBackend'
        */
-      swahiliName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface NationalCultureItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NationalCultureItem';
+    rid: 'ri.Iso3166TzaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NationalCultureItem = {
+export const Iso3166TzaReceipt = {
   type: 'object',
-  apiName: 'NationalCultureItem',
+  apiName: 'Iso3166TzaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NationalCultureItem',
+    rid: 'ri.Iso3166TzaReceipt',
   },
-} satisfies NationalCultureItem & { internalDoNotUseMetadata: { rid: string } } as NationalCultureItem;
+} satisfies Iso3166TzaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166TzaReceipt;

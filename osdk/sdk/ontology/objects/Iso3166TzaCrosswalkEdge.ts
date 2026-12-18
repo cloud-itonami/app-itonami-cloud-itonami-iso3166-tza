@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { ProcurementStatuteEntry } from './ProcurementStatuteEntry.js';
-import type { NationalCultureItem } from './NationalCultureItem.js';
+import type { Iso3166TzaConceptNode } from './Iso3166TzaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CountryComplianceRecord {
+export namespace Iso3166TzaCrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceStatus'
-    | 'countryName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFlagshipRepo'
-    | 'iso3166Code'
-    | 'lastAuditTimestamp'
-    | 'swahiliName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultureItems: NationalCultureItem.ObjectSet;
-    readonly phases: MarketEntryPhase.ObjectSet;
-    readonly statuteEntries: ProcurementStatuteEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166TzaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CountryName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly countryName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +58,15 @@ export namespace CountryComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +82,33 @@ export namespace CountryComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsFlagshipRepo'
+     *   display name: 'MappingRelation'
      */
-    readonly isFlagshipRepo: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SwahiliName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly swahiliName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace CountryComplianceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CountryComplianceRecord, CountryComplianceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TzaCrosswalkEdge, Iso3166TzaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountryComplianceRecord.Props = keyof CountryComplianceRecord.Props,
-  > = $Osdk.Instance<CountryComplianceRecord, OPTIONS, K>;
+    K extends keyof Iso3166TzaCrosswalkEdge.Props = keyof Iso3166TzaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166TzaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountryComplianceRecord.Props = keyof CountryComplianceRecord.Props,
+    K extends keyof Iso3166TzaCrosswalkEdge.Props = keyof Iso3166TzaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CountryComplianceRecord extends $ObjectTypeDefinition {
+export interface Iso3166TzaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CountryComplianceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166TzaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CountryComplianceRecord.ObjectSet;
-    props: CountryComplianceRecord.Props;
-    linksType: CountryComplianceRecord.Links;
-    strictProps: CountryComplianceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CountryComplianceRecord';
-    description: 'Top-level compliance record for Tanzania (TZA) as an ISO 3166 country entity, tracking market-entry eligibility and procurement statute adherence.';
-    displayName: 'Country Compliance Record';
+    objectSet: Iso3166TzaCrosswalkEdge.ObjectSet;
+    props: Iso3166TzaCrosswalkEdge.Props;
+    linksType: Iso3166TzaCrosswalkEdge.Links;
+    strictProps: Iso3166TzaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166TzaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-TZA concepts to external registries.';
+    displayName: 'ISO3166-TZA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,30 @@ export interface CountryComplianceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultureItems: $ObjectMetadata.Link<NationalCultureItem, true>;
-      phases: $ObjectMetadata.Link<MarketEntryPhase, true>;
-      statuteEntries: $ObjectMetadata.Link<ProcurementStatuteEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166TzaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CountryName'
+       *   display name: 'ConceptNodeId'
        */
-      countryName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface CountryComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +217,33 @@ export interface CountryComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFlagshipRepo'
+       *   display name: 'MappingRelation'
        */
-      isFlagshipRepo: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SwahiliName'
+       *   display name: 'TargetConceptCode'
        */
-      swahiliName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface CountryComplianceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CountryComplianceRecord';
+    rid: 'ri.Iso3166TzaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CountryComplianceRecord = {
+export const Iso3166TzaCrosswalkEdge = {
   type: 'object',
-  apiName: 'CountryComplianceRecord',
+  apiName: 'Iso3166TzaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CountryComplianceRecord',
+    rid: 'ri.Iso3166TzaCrosswalkEdge',
   },
-} satisfies CountryComplianceRecord & { internalDoNotUseMetadata: { rid: string } } as CountryComplianceRecord;
+} satisfies Iso3166TzaCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166TzaCrosswalkEdge;
